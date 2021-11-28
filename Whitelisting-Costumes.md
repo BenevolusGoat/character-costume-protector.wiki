@@ -14,7 +14,7 @@ When the library resets your costume, it checks if you have the item or the effe
 ***
 
 ## Whitelisting null costumes:
-Same as the item costumes, but for null costumes instead! Null costumes are costumes that exist in the game but aren't directly connected to anything, being added in specific cases. This contains transformations as well. Example below:
+Same as the item costumes, but for null costumes instead! Null costumes are costumes that exist in the game but aren't directly connected to anything, being added in specific cases, such as transformations, pills, and more. Example below:
 ```Lua
 costumeProtector:AddNullItemCostumeWhitelist(
     PLAYER_EEVEE,
