@@ -27,6 +27,7 @@ mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, mod.PlayerInit)
 There's also room to optionally add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
 ```Lua
 costumeProtector:AddPlayer(
+    player,
     PLAYER_EEVEE,
     "gfx/characters/costumes/character_eevee.png",
     COSTUME_EEVEE_FLIGHT, --A separate costume that is added for all cases that you ever gain flight.
