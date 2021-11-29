@@ -3,7 +3,7 @@ Obtain the lua file and bundle it with your mod. In your main.lua, after where y
 ```Lua
 local yourmodhere = RegisterMod("mymod", 1)
 local costumeProtector = include("character_costume_protector") --The path to the file
-costumeProtector:init(yourmodhere)
+costumeProtector:Init(yourmodhere)
 ```
 The yourmodhere variable and using "mymod" as its name is purely an example. Make sure to use your own mod's RegisterMod with custom names.
 
