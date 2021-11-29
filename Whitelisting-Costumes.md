@@ -19,7 +19,7 @@ costumeProtector:ItemCostumeWhitelist(
     PLAYER_EEVEE,
     {
     [CollectibleType.COLLECTIBLE_SAD_ONION] = false,
-    [CollectibleType.COLLECTIBLE_PONY] = false,
+    [CollectibleType.COLLECTIBLE_PONY] = false
     }
 )
 ```
