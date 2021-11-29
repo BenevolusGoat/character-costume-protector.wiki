@@ -6,7 +6,7 @@ costumeProtector:ItemCostumeWhitelist(
     {
     [CollectibleType.COLLECTIBLE_SAD_ONION] = true,
     [CollectibleType.COLLECTIBLE_PONY] = true,
-    [CollectibleType.COLLECTIBLE_SPOON_BENDER] = false
+    [CollectibleType.COLLECTIBLE_SPOON_BENDER] = true
     }
 )
 ```
@@ -20,7 +20,6 @@ costumeProtector:ItemCostumeWhitelist(
     {
     [CollectibleType.COLLECTIBLE_SAD_ONION] = false,
     [CollectibleType.COLLECTIBLE_PONY] = false,
-    [CollectibleType.COLLECTIBLE_SPOON_BENDER] = false
     }
 )
 ```
