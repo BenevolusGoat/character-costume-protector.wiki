@@ -49,5 +49,6 @@ costumeProtector:UpdatePlayer(
     Flight Costume,
     Flight Spritesheet,
     Extra Costume
-)```
+)
+```
 All of these aside from the EntityPlayer and PlayerType are optional. The end of the function will trigger a costume reset.
