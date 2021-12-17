@@ -30,10 +30,10 @@ Checks that only remove that specific item's costume directly:
 After any of the checks above trigger a costume reset, it calls a function that immediately starts by calling player:ClearCostumes(). After that, the following happens in order:
 
 * Your spritesheet is updated on layers 12, 4, 2, and 1 with the spritesheet path you gave the protected player. If the player has flight and a flight spritesheet was given to the player, that path is used instead.
-* If you have a flight costume on your protected character and they have flight, it is added.
-* If you have an extra null costume on your protected character, it is added.
-* If your character has any whitelisted collectibles, those are added. Most of the active items that cause a costume reset are set to only be added if their effect is active before adding that item's costume.
-* If your character has any whitelisted NullItemIDs, their costumes are added. These only work with the vanilla NullItemIDs, and if they can be detected as a TemporaryEffect (or transformation) and, if so, it's currently active. NullItemIDs that do not have a costume are blacklisted from going through this process.
+* If the player has a flight costume on your protected character and they have flight, it is added.
+* If the player has an extra null costume on your protected character, it is added.
+* If the player has any whitelisted collectible costumes, those are added. Most of the active items that cause a costume reset are set to only be added if their effect is active before adding that item's costume.
+*  If the player has any whitelisted NullItemID costumes, their costumes are added. These only work with the vanilla NullItemIDs, and if they can be detected as a TemporaryEffect (or transformation) and, if so, it's currently active. NullItemIDs that do not have a costume are blacklisted from going through this process.
 * Specific situations with costumes that cannot be accounted for through the previous steps are dealt with at the end. Having Empty Vessel's effect active (the collectible's effect, not the NullItemID) and having its NullItemID whitelisted will add its NullItemID costume. Having NullItemID.ID_HOLY_CARD active will add Holy Mantle's costume. Having two of Brimstone, Guppy's Eye, or Glass Eye will add its unique "double" NullItemID costume.
 
 ***
