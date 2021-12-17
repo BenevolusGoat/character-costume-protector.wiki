@@ -27,7 +27,7 @@ Checks that only remove that specific item's costume directly:
 
 ## Resetting Costumes
 
-The function immediately stars by calling player:ClearCostumes(). After that, the following happens in order:
+After any of the checks above trigger a costume reset, it calls a function that immediately starts by calling player:ClearCostumes(). After that, the following happens in order:
 
 * Your spritesheet is updated on layers 12, 4, 2, and 1 with the spritesheet path you gave the protected player. If the player has flight and a flight spritesheet was given to the player, that path is used instead.
 * If you have a flight costume on your protected character and they have flight, it is added.
