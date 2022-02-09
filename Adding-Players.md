@@ -17,17 +17,16 @@ local COSTUME_EEVEE_FLIGHT = Isaac.GetCostumeIdByPath("gfx/characters/costume_ee
 
 function mod:PlayerInit(player)
     local playerType = player:GetPlayerType()
-    if playerType == PLAYER_EEVEE then
+    
         costumeProtector:AddPlayer(
-            player, --Required that you pass EntityPlayer
-            PLAYER_EEVEE, --Your character's PlayerType
-            "gfx/characters/costumes/character_eevee.png", --Your character's spritesheet
-        )
-    end
+        player, --Required that you pass EntityPlayer. The callback provides this as an argument.
+        PLAYER_EEVEE, --Your character's PlayerType
+        "gfx/characters/costumes/character_eevee.png", --Your character's spritesheet
+    )
 end
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, mod.PlayerInit)
 ```
-Remember to only use AddPlayer for the player it's being used for, so check for the player's PlayerType to see its the one you want protected before calling the function. There's also room to optionally add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
+There's also room to optionally add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
 ```Lua
 costumeProtector:AddPlayer(
     player,
