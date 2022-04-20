@@ -15,7 +15,7 @@ Putting your character into the system involves calling a function inside a play
 local PLAYER_EEVEE = Isaac.GetPlayerTypeByName("Eevee", false)
 local COSTUME_EEVEE_FLIGHT = Isaac.GetCostumeIdByPath("gfx/characters/costume_eevee_flight.anm2")
 
-function mod:PlayerInit(player)
+function yourmodhere:PlayerInit(player)
     local playerType = player:GetPlayerType()
     
         costumeProtector:AddPlayer(
@@ -24,7 +24,7 @@ function mod:PlayerInit(player)
         "gfx/characters/costumes/character_eevee.png", --Your character's spritesheet
     )
 end
-mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, mod.PlayerInit)
+yourmodhere:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, yourmodhere.PlayerInit)
 ```
 Vanilla and modded characters alike may be added to the protector, this example using a modded one as an example. There's also room to optionally add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
 ```Lua
