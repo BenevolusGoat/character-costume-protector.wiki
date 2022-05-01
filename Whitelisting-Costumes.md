@@ -29,7 +29,7 @@ costumeProtector:ItemCostumeWhitelist(
 ## Whitelisting null costumes:
 Same as the item costumes, but for null costumes instead! Null costumes are costumes that exist in the game but aren't directly connected to anything, being added in specific cases, such as transformations, pills, and more. Example below:
 ```Lua
-costumeProtector:NullEffectWhitelist(
+costumeProtector:NullItemIDWhitelist(
     PLAYER_EEVEE,
     {
     [NullItemID.ID_GUPPY] = true,
