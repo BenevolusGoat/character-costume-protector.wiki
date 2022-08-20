@@ -1,39 +1,60 @@
 ## Loading the library into your mod:
-Obtain the lua file and bundle it with your mod. In your main.lua, after where you register your mod, input this:
+Get the "characterCostumeProtector.lua" file from this GitHub page or from subscribing to the workshop mod. Drop it anywhere inside your mod folder, make a main.lua file if you hadn't already, and input this:
 ```Lua
 local yourmodhere = RegisterMod("mymod", 1)
-local costumeProtector = include("characterCostumeProtector") --The path to the file
-costumeProtector:Init(yourmodhere)
+local ccp = include("characterCostumeProtector")
+ccp:Init(yourmodhere)
 ```
-The yourmodhere variable and using "mymod" as its name is purely an example. Make sure to use your own mod's RegisterMod with custom names.
-
+"yourmodhere" and "mymod" are just placeholder examples that you can name whatever you want.
+Inside the include function is where you would put the path to the lua file you downloaded. If it's right at the root of the mod folder, it stays just as displayed above. If it were say, in another folder named "luas", you would instead put:
+```Lua
+local ccp = include("luas.characterCostumeProtector")
+```
 ***
 
 ## Adding your character to the library:
-Putting your character into the system involves calling a function inside a player init callback. These are the only requirements for the library to add your character. A clear example shown below:
+Below is an example it utilize the very basics of setting up your character with the library. You need:
+* A callback that passes EntityPlayer
+* Your character's PlayerType
+* The file path to your character's spritesheet
+The first of which is pretty easy. MC_POST_PLAYER_INIT will ensure that you character is added the moment a player is initialized. Example below:
 ```Lua
-local PLAYER_EEVEE = Isaac.GetPlayerTypeByName("Eevee", false)
-local COSTUME_EEVEE_FLIGHT = Isaac.GetCostumeIdByPath("gfx/characters/costume_eevee_flight.anm2")
+local PLAYER_CHAR = Isaac.GetPlayerTypeByName("MyCharacter", false)
 
 function yourmodhere:PlayerInit(player)
-    local playerType = player:GetPlayerType()
-    
-        costumeProtector:AddPlayer(
-        player, --Required that you pass EntityPlayer. The callback provides this as an argument.
-        PLAYER_EEVEE, --Your character's PlayerType
-        "gfx/characters/costumes/character_eevee.png", --Your character's spritesheet
+    costumeProtector:AddPlayer(
+        player, --EntityPlayer provided by the MC_POST_PLAYER_INIT callback
+        PLAYER_CHAR, --Your character's PlayerType
+        "gfx/characters/costumes/character_mycharacter.png", --Your character's spritesheet
     )
 end
 yourmodhere:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, yourmodhere.PlayerInit)
 ```
-Vanilla and modded characters alike may be added to the protector, this example using a modded one as an example. There's also room to optionally add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
+Vanilla and modded characters alike may be added to the protector, this using a modded one as an example. These are the absolute requirements to call AddPlayer. You can also add a normal costume, flight costume, or custom flight spritesheet (Similar to Azazel, where his wings are part of his spritesheet). Just extend the function as shown below. You can simply leave any one of these as "nil" without the quotations if don't want to include it.
+```Lua
+
+local COSTUME_CHAR = Isaac.GetCostumeIdByPath("gfx/characters/costume_mycharacter.anm2")
+local COSTUME_CHAR_FLIGHT = Isaac.GetCostumeIdByPath("gfx/characters/costume_mycharacter_flight.anm2")
+
+function yourmodhere:PlayerInit(player)
+    costumeProtector:AddPlayer(
+        player,
+        PLAYER_CHAR,
+        "gfx/characters/costumes/character_mycharacter.png",
+        COSTUME_CHAR_FLIGHT, --A separate costume that is added for all cases that you ever gain flight.
+        "gfx/characters/costumes/character_mycharacter_flight.png", --Your character's spritesheet, but used for when you have flight.
+        COSTUME_CHAR --Your character's additional costume. Hair, ears, whatever.
+    )
+end
+```
+An example of not wanting a flight spritesheet or costume
 ```Lua
 costumeProtector:AddPlayer(
     player,
-    PLAYER_EEVEE,
-    "gfx/characters/costumes/character_eevee.png",
-    COSTUME_EEVEE_FLIGHT, --A separate costume that is added for all cases that you ever gain flight.
-    "gfx/characters/costumes/character_eevee_flight.png", --Your character's spritesheet, but customized to have your flight costume.
-    COSTUME_EEVEE --Your character's additional costume. Hair, ears, whatever.
+    PLAYER_CHAR,
+    "gfx/characters/costumes/character_mycharacter.png",
+    nil,
+    nil,
+    COSTUME_CHAR
 )
 ```
