@@ -1,5 +1,5 @@
 ## Loading the library into your mod:
-Get the "characterCostumeProtector.lua" file from this GitHub page or from subscribing to the workshop mod. Drop it anywhere inside your mod folder, make a main.lua file if you hadn't already, and input this:
+Get the "characterCostumeProtector.lua" file from this GitHub page or from subscribing to the workshop mod. Drop it anywhere inside your mod folder, make a main.lua file at the root of your mod folder if you hadn't already, and input this:
 ```Lua
 local yourmodhere = RegisterMod("mymod", 1)
 local ccp = include("characterCostumeProtector")
