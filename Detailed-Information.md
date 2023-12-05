@@ -42,6 +42,7 @@ After any of the checks above trigger a costume reset, it calls a function that 
 
 Some costumes retain information that will always be added to the player by default. You can set these to false through the costume whitelist functions provided by this library if you do not wish to have them active.
 
+* Book of Shadows: So your shield is visible
 * Holy Mantle: Knowing if you're able to take a hit for free.
 * Dad's Ring: Seeing the radius around the player that enemies will be petrified.
 * Spirit Shackles' Soul/Astral Projection/Lost's Curse: Identifying that the player is in a ghost form.
