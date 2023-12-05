@@ -2,13 +2,13 @@
 Get the "characterCostumeProtector.lua" file from this GitHub page or from subscribing to the workshop mod. Drop it anywhere inside your mod folder, make a main.lua file at the root of your mod folder if you hadn't already, and input this:
 ```Lua
 local yourmodhere = RegisterMod("mymod", 1)
-local ccp = include("characterCostumeProtector")
-ccp:Init(yourmodhere)
+local costumeProtector = include("characterCostumeProtector")
+costumeProtector:Init(yourmodhere)
 ```
 "yourmodhere" and "mymod" are just placeholder examples that you can name whatever you want.
 Inside the include function is where you would put the path to the lua file you downloaded. If it's right at the root of the mod folder, it stays just as displayed above. If it were say, in another folder named "luas", you would instead put:
 ```Lua
-local ccp = include("luas.characterCostumeProtector")
+local costumeProtector = include("luas.characterCostumeProtector")
 ```
 ***
 
